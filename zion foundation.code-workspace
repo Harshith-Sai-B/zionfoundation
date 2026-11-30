@@ -1,3 +1,9 @@
 {
-	"folders": []
+	"folders": [
+		{
+			"name": "Zion Foundation",
+			"path": "."
+		}
+	],
+	"settings": {}
 }
