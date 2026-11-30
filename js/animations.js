@@ -29,6 +29,7 @@
     initCardAndButtonEnhancements();
     initGalleryAndLightboxEnhancements();
     initMobileMenuController();
+    initHeroBackgroundSlider();
   }
 
   /* ==========================================================================
@@ -426,6 +427,26 @@
         window.closeMobileMenu();
       }
     });
+  }
+
+  /* ==========================================================================
+     9. HERO BACKGROUND SLIDESHOW CONTROLLER
+     ========================================================================== */
+  function initHeroBackgroundSlider() {
+    const slider = document.getElementById('hero-slider');
+    if (!slider) return;
+
+    const slides = slider.querySelectorAll('.hero-slide');
+    if (slides.length <= 1) return;
+
+    let currentIndex = 0;
+    const intervalTime = 5000; // 5 seconds per slide transition
+
+    setInterval(() => {
+      slides[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % slides.length;
+      slides[currentIndex].classList.add('active');
+    }, intervalTime);
   }
 
 })();
