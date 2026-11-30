@@ -134,6 +134,88 @@ body.page-leaving { opacity: 1 !important; }
   100% { transform: scale(1.0) translate(0%, 0%); }
 }
 
+/* ==========================================================================
+   CARD PHOTO CONTAINERS & RESPONSIVE GRID ENHANCEMENTS
+   ========================================================================== */
+.bg-card .aspect-video,
+.card-img-container {
+  height: 190px !important;
+  max-height: 190px !important;
+  width: 100% !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+}
+
+.bg-card .aspect-video img,
+.card-img-container img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+@media (max-width: 640px) {
+  .bg-card .aspect-video,
+  .card-img-container {
+    height: 160px !important;
+    max-height: 160px !important;
+  }
+}
+
+/* Ensure single column stacked cards have an elegant max-width */
+.grid-cols-1 > .bg-card {
+  max-width: 26rem;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .sm\:grid-cols-2 > .bg-card {
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .md\:grid-cols-3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .md\:grid-cols-2 > .bg-card,
+  .md\:grid-cols-3 > .bg-card {
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .lg\:grid-cols-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .lg\:grid-cols-3 > .bg-card,
+  .lg\:grid-cols-4 > .bg-card {
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
 /* Subtle cinematic ambient background zoom */
 .hero-ambient-zoom {
   animation: heroAmbientZoom 22s ease-in-out infinite alternate;
