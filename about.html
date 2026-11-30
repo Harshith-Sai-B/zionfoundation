@@ -968,10 +968,32 @@
               <span>About Us</span>
               <svg class="h-5 w-5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
             </a>
-            <a href="verticals.html" class="mobile-nav-item">
-              <span>Foundation Verticals</span>
-              <svg class="h-5 w-5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-            </a>
+            <div class="mobile-nav-group">
+              <a href="verticals.html" class="mobile-nav-item" onclick="closeMobileMenu()">
+                <span>Foundation Verticals</span>
+                <svg class="h-5 w-5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+              <div class="mobile-verticals-subnav">
+                <a href="program.html?id=zion-vidya" onclick="closeMobileMenu()">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent inline-block mr-1.5"></span> Zion Vidya (Education)
+                </a>
+                <a href="program.html?id=zion-loyals" onclick="closeMobileMenu()">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent inline-block mr-1.5"></span> Zion Loyals (Animal Welfare)
+                </a>
+                <a href="program.html?id=zion-academy" onclick="closeMobileMenu()">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent inline-block mr-1.5"></span> Zion Sports Academy (Football)
+                </a>
+                <a href="program.html?id=zion-care" onclick="closeMobileMenu()">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent inline-block mr-1.5"></span> Zion Care (Community Relief)
+                </a>
+                <a href="program.html?id=zion-home" onclick="closeMobileMenu()">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent inline-block mr-1.5"></span> Zion Home (Shelter & Care)
+                </a>
+                <a href="program.html?id=zion-mind" onclick="closeMobileMenu()">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent inline-block mr-1.5"></span> Zion Mind (Mental Health)
+                </a>
+              </div>
+            </div>
             <a href="events.html" class="mobile-nav-item">
               <span>Events & Programs</span>
               <svg class="h-5 w-5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
@@ -1000,36 +1022,39 @@
     
       <main class="page-main">
         
-  <div class="bg-gradient-to-b from-primary/10 via-background to-background pt-8 pb-10 sm:pt-10 sm:pb-12 border-b border-border/60">
+  <div class="bg-gradient-to-b from-primary/10 via-background to-background pt-10 pb-12 sm:pt-12 sm:pb-14 border-b border-border/60">
     <div class="mx-auto max-w-[76rem] px-5 sm:px-8 text-center">
-      <span class="inline-block text-xs font-bold uppercase tracking-widest text-accent mb-2">Who We Are</span>
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#DF4C76] mb-2">Who We Are</span>
       <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">About Zion Foundation</h1>
       <p class="text-muted-foreground max-w-2xl mx-auto mt-3 text-sm sm:text-base">
         Compassion in action — serving families, empowering youth, and restoring dignity across our communities.
       </p>
     </div>
   </div>
-  <section id="about" class="py-16 sm:py-20 lg:py-24">
+  <section id="about" class="py-12 sm:py-16">
         <div class="mx-auto max-w-[76rem] px-5 sm:px-8">
           
           <!-- Top Story: Mission & Philosophy -->
-          <div class="max-w-4xl mx-auto scroll-reveal reveal-slide-up text-center">
-            <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#DF4C76]">About Zion Foundation</span>
-            <h2 class="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-bold text-[#24133B] leading-tight">
-              Compassion is more than a feeling. <span>It is a decision to act.</span>
+          <div class="max-w-4xl mx-auto text-center">
+            <span class="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#DF4C76]">Our Guiding Philosophy</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold text-[#24133B] leading-tight">
+              Compassion is more than a feeling. <span class="text-[#DF4C76]">It is a decision to act.</span>
             </h2>
             
-                        <div class="mt-5 space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed text-left sm:text-center max-w-3xl mx-auto">
+            <div class="mt-5 space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed text-left sm:text-center max-w-3xl mx-auto">
               <p>
-                Every day, something moves us. We see a person in need, an animal in distress, a child who deserves an opportunity, or someone facing a difficult season. Many people care. Some wish they could do more. We believe compassion becomes meaningful when someone takes the first step.
+                People are moved by different things. A child who needs a chance. An animal abandoned or injured. A young person with talent but without access to coaching. A person living with disability who needs education, skills or a fair opportunity. Someone grieving, or someone struggling to find hope.
               </p>
               <p>
-                At Zion Foundation, we turn concern into action — one person, one child, one animal and one opportunity at a time. The help may be small. It may be only one step. But for the life it touches, it can make a real difference.
+                We may not be able to solve every problem, and we do not claim to do everything. But we can choose not to look away. We can take one practical step, connect with people who have the right expertise, and help make support possible.
+              </p>
+              <p class="font-medium text-[#24133B]">
+                That is the heart of Zion Foundation: compassion put into action, one soul at a time.
               </p>
             </div>
 
             <!-- Vision & Mission Pillars -->
-            <div class="mt-8 grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto stagger-children scroll-reveal">
+            <div class="mt-8 grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
               <div class="rounded-xl bg-secondary/80 border border-border/60 p-4 hover:-translate-y-0.5 hover:shadow-md transition-all text-left">
                 <span class="text-[0.7rem] font-bold uppercase tracking-wider text-[#DF4C76]">Our Vision</span>
                 <p class="mt-0.5 text-sm sm:text-base font-semibold text-[#24133B]">A More Compassionate World</p>
@@ -1246,8 +1271,8 @@
               </p>
             </div>
 
-            <!-- Volunteers Cards Row: Perfectly sized to match Founders & Interns cards -->
-            <div class="volunteers-grid-row max-w-6xl mx-auto">
+            <!-- Volunteers Cards Row: Perfectly sized 2-card centered grid matching Founders & Team cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
               
               <!-- Volunteer 1: Nedya S D -->
               <div class="bg-card rounded-2xl border border-border/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between h-full">

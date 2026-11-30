@@ -28,6 +28,7 @@
     initNavUnderlines();
     initCardAndButtonEnhancements();
     initGalleryAndLightboxEnhancements();
+    initMobileMenuController();
   }
 
   /* ==========================================================================
@@ -372,5 +373,59 @@
     initProgressBarAnimations();
     initCardAndButtonEnhancements();
   };
+
+  /* ==========================================================================
+     10. GLOBAL MOBILE MENU CONTROLLER
+     ========================================================================== */
+  function initMobileMenuController() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    const openMobileBtn = document.getElementById('mobileMenuOpenBtn') || document.getElementById('mobileMenuBtn');
+    const closeMobileBtn = document.getElementById('mobileMenuCloseBtn') || document.getElementById('mobileNavClose');
+
+    if (!mobileMenu) return;
+
+    if (openMobileBtn && !openMobileBtn.dataset.menuBound) {
+      openMobileBtn.dataset.menuBound = 'true';
+      openMobileBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('drawer-animating-in', 'open');
+        document.body.style.overflow = 'hidden';
+      });
+    }
+
+    if (closeMobileBtn && !closeMobileBtn.dataset.menuBound) {
+      closeMobileBtn.dataset.menuBound = 'true';
+      closeMobileBtn.addEventListener('click', () => {
+        if (typeof window.closeMobileMenu === 'function') {
+          window.closeMobileMenu();
+        }
+      });
+    }
+
+    if (typeof window.closeMobileMenu !== 'function') {
+      window.closeMobileMenu = function () {
+        if (!mobileMenu) return;
+        mobileMenu.classList.remove('drawer-animating-in');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          mobileMenu.classList.add('hidden');
+        }, 220);
+      };
+    }
+
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu && typeof window.closeMobileMenu === 'function') {
+        window.closeMobileMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open') && typeof window.closeMobileMenu === 'function') {
+        window.closeMobileMenu();
+      }
+    });
+  }
 
 })();
