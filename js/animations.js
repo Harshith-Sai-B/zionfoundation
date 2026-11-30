@@ -440,7 +440,7 @@
     if (slides.length <= 1) return;
 
     let currentIndex = 0;
-    const intervalTime = 5000; // 5 seconds per slide transition
+    const intervalTime = 2600; // 2.6 seconds per slide transition (faster, dynamic pacing)
 
     setInterval(() => {
       slides[currentIndex].classList.remove('active');
