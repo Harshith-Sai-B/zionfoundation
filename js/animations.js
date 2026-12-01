@@ -427,6 +427,16 @@
         window.closeMobileMenu();
       }
     });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024 && mobileMenu.classList.contains('open') && typeof window.closeMobileMenu === 'function') {
+        window.closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('pageshow', () => {
+      document.body.style.overflow = '';
+    });
   }
 
   /* ==========================================================================

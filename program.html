@@ -81,8 +81,14 @@
       }
     }
     #zionAcademyFootballExperience {
-      padding-top: 5.5rem !important;
-      scroll-margin-top: 5.5rem;
+      padding-top: 4rem !important;
+      scroll-margin-top: 4.5rem;
+    }
+    @media (min-width: 640px) {
+      #zionAcademyFootballExperience {
+        padding-top: 5rem !important;
+        scroll-margin-top: 5.5rem;
+      }
     }
     section {
       scroll-margin-top: 5.5rem;
@@ -1427,7 +1433,7 @@
   <link rel="stylesheet" href="css/responsive-nav.css" />
 </head>
 
-<body class="bg-background text-foreground"
+<body class="bg-background text-foreground">
       <!-- Top Navigation Header -->
       <header id="siteHeader" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-background/95 backdrop-blur-md shadow-sm border-b border-border">
         <div class="mx-auto max-w-[90rem] px-5 sm:px-8 flex items-center justify-between h-16 sm:h-20">
@@ -1881,7 +1887,7 @@
                   class="rounded-2xl w-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-700" />
               </div>
               <div
-                class="absolute -bottom-6 -left-4 sm:-left-8 bg-card rounded-2xl shadow-lg border border-border p-6 max-w-sm quote-card-float">
+                class="program-testimonial-card absolute -bottom-6 -left-4 sm:-left-8 bg-card rounded-2xl shadow-lg border border-border p-6 max-w-sm quote-card-float">
                 <p class="text-accent font-display text-3xl font-600 leading-none">“</p>
                 <p id="testimonialQuote" class="text-sm font-medium text-foreground leading-snug mt-1">
                   "Having fresh groceries delivered to our porch when my hours were cut allowed us to keep our dignity
@@ -2102,16 +2108,16 @@
       </div>
 
       <!-- On-Pitch Training Highlight Showcase -->
-      <div style="margin-top: 2.75rem; background: #ffffff; border: 1px solid var(--zfc-line); border-radius: var(--zfc-radius-md); overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);">
-        <div style="display: grid; grid-template-columns: 1fr; gap: 0;" class="lg:grid-cols-12 items-center">
-          <div style="position: relative; overflow: hidden; background: #071912; min-height: 320px;" class="lg:col-span-6">
+      <div class="zfc-showcase-card" style="margin-top: 2.75rem; background: #ffffff; border: 1px solid var(--zfc-line); border-radius: var(--zfc-radius-md); overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);">
+        <div class="zfc-showcase-grid items-center">
+          <div class="zfc-showcase-media">
             <img src="assets/images/zion-academy-coaching.jpg" alt="Coach David Wale Oladunni coaching youth players on turf pitch" style="width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block;" loading="lazy" />
-            <div style="position: absolute; bottom: 14px; left: 14px; background: rgba(7, 25, 18, 0.88); backdrop-filter: blur(8px); color: #ffffff; padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(216, 182, 90, 0.4); box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
-              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e;"></span>
-              Live Training Session &bull; Coliseo Atletico Pitch
+            <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; max-width: max-content; background: rgba(7, 25, 18, 0.88); backdrop-filter: blur(8px); color: #ffffff; padding: 6px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(216, 182, 90, 0.4); box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0;"></span>
+              <span>Live Training Session &bull; Coliseo Atletico Pitch</span>
             </div>
           </div>
-          <div style="padding: 2.25rem 2.5rem;" class="lg:col-span-6">
+          <div class="zfc-showcase-body">
             <span class="zfc-eyebrow" style="margin-bottom: 0.5rem; color: var(--zfc-gold); display: block; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em;">Grassroots Pitch Mentorship</span>
             <h3 class="zfc-h3" style="color: var(--zfc-pitch); font-size: clamp(1.4rem, 2.5vw, 1.85rem); margin-bottom: 0.85rem; line-height: 1.25;">
               Developing Confidence, Discipline &amp; Game IQ
@@ -2248,6 +2254,7 @@
               <h4 style="font-family: var(--zfc-display); font-size: 1.15rem; color: var(--zfc-pitch); margin-bottom: 0.5rem; text-transform: uppercase;">
                 Professional Playing Career
               </h4>
+              <div class="zfc-career-table-wrap">
               <table class="zfc-career-table">
                 <thead>
                   <tr>
@@ -2278,6 +2285,7 @@
                   </tr>
                 </tbody>
               </table>
+              </div>
             </div>
 
             <div style="background: var(--zfc-surface-subtle); border-radius: var(--zfc-radius-sm); padding: 0.85rem 1rem; border: 1px solid var(--zfc-line);">
@@ -4843,9 +4851,11 @@
       if (goalEl) goalEl.textContent = currentProg.goal || '';
       if (percentEl) percentEl.textContent = currentProg.percent || '';
       if (barFill) barFill.style.width = currentProg.percent || '0%';
-      if (donorsEl) donorsEl.textContent = currentProg.donors || '';
-      donorsEl.setAttribute('data-counter-target', currentProg.donors);
-      donorsEl.removeAttribute('data-has-animated');
+      if (donorsEl) {
+        donorsEl.textContent = currentProg.donors || '';
+        donorsEl.setAttribute('data-counter-target', currentProg.donors);
+        donorsEl.removeAttribute('data-has-animated');
+      }
 
       document.getElementById('donateTargetName').textContent = currentProg.title;
       document.getElementById('modalProgramTarget').textContent = currentProg.title;
